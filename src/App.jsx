@@ -4,7 +4,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 // Import your page components
-import LandingPage from './pages/user/Landingpage';
+import LandingPage from './pages/user/LandingPage';
 import ListingPage from './pages/user/listing';
 import OrderPage from './pages/user/order';
 
