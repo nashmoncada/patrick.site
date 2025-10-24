@@ -1,0 +1,6 @@
+git init
+git remote add origin https://github.com/YourUsername/my-car-site.git
+git branch -M main
+git add .
+git commit -m "All features ready: Landing, Car Listing, Order Form"
+git push -u origin main
