@@ -1,0 +1,342 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn { animation: fadeIn 1.2s ease forwards; }
+.animate-fadeInUp { animation: fadeInUp 1.5s ease forwards; }
+
+@keyframes shimmer {
+  0% { background-position: -500px 0; }
+  100% { background-position: 500px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 215, 0, 0.1) 25%,
+    rgba(255, 215, 0, 0.5) 50%,
+    rgba(255, 215, 0, 0.1) 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite linear;
+  background-clip: text;
+ -webkit-background-clip: text;
+
+}
+
+@keyframes shine {
+  0% {
+    background-position: -200% center;
+  }
+  50% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes lightningPulse {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes lightGlow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+@keyframes electricGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(234,179,8,0.2), 0 0 20px rgba(234,179,8,0.1); }
+  50% { box-shadow: 0 0 25px rgba(234,179,8,0.4), 0 0 40px rgba(234,179,8,0.3); }
+}
+
+@keyframes logoPulse {
+  0%, 100% { text-shadow: 0 0 10px rgba(234,179,8,0.4), 0 0 20px rgba(234,179,8,0.2); }
+  50% { text-shadow: 0 0 25px rgba(234,179,8,0.8), 0 0 40px rgba(234,179,8,0.5); }
+}
+
+
+
+/* =========================================================
+   ⚡ GOLD / LIGHTNING STORM THEME — Kapitan Café System
+   ========================================================= */
+
+/* ======= GOLD COLOR SCHEME ======= */
+.text-gold {
+  color: #FFD700;
+}
+
+.bg-gold {
+  background-color: #FFD700;
+}
+
+/* ======= TEXT GLOW EFFECT ======= */
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700, 0 0 30px #FFD700;
+  }
+  50% {
+    text-shadow: 0 0 20px #fff3b0, 0 0 40px #FFD700, 0 0 60px #FFD700;
+  }
+}
+.animate-textGlow {
+  animation: textGlow 3s ease-in-out infinite;
+}
+
+/* ======= LIGHTNING STRIKES ======= */
+.electric-line {
+  position: absolute;
+  width: 2px;
+  height: 200%;
+  top: -50%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 180, 0.9) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  filter: drop-shadow(0 0 6px gold) blur(1px);
+  animation: lightningStrike 6s infinite;
+}
+
+.line1 { left: 25%; transform: rotate(10deg); animation-delay: 0s; }
+.line2 { left: 50%; transform: rotate(-5deg); animation-delay: 2.5s; }
+.line3 { left: 70%; transform: rotate(8deg); animation-delay: 4s; }
+.line4 { left: 85%; transform: rotate(-3deg); animation-delay: 5.5s; }
+
+@keyframes lightningStrike {
+  0%, 90%, 100% {
+    opacity: 0;
+    transform: scaleY(0.9) rotate(var(--angle, 10deg));
+  }
+  91% {
+    opacity: 1;
+    transform: scaleY(1.2) rotate(var(--angle, 10deg));
+  }
+  92% {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 15px #ffd700);
+  }
+  93% {
+    opacity: 1;
+    filter: drop-shadow(0 0 25px #fff8dc);
+  }
+  94% {
+    opacity: 0.4;
+  }
+  95% {
+    opacity: 0.9;
+  }
+  96% {
+    opacity: 0;
+  }
+}
+
+/* ======= BACKGROUND ELECTRIC FLICKER ======= */
+@keyframes backgroundFlicker {
+  0%, 95%, 100% { filter: brightness(1); }
+  96%, 98% { filter: brightness(1.4); }
+  97% { filter: brightness(0.8); }
+}
+.hero-electric-bg {
+  animation: backgroundFlicker 8s infinite ease-in-out;
+}
+
+/* ======= LIGHTNING FLASH (Ambient) ======= */
+@keyframes lightningFlash {
+  0%, 100% { opacity: 0; }
+  10% { opacity: 0.5; }
+  12% { opacity: 0; }
+  50% { opacity: 0.3; }
+  55% { opacity: 0; }
+}
+.animate-lightningFlash {
+  animation: lightningFlash 6s infinite ease-in-out;
+}
+.animate-lightningFlash-fast {
+  animation: lightningFlash 3s infinite ease-in-out;
+}
+
+/* ======= ELECTRIC PULSE (Aura) ======= */
+@keyframes electricPulse {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.05); }
+}
+.animate-electricPulse {
+  animation: electricPulse 6s ease-in-out infinite;
+}
+
+/* ======= GOLD PULSE (Accent Background) ======= */
+@keyframes goldPulse {
+  0%, 100% { opacity: 0.05; }
+  50% { opacity: 0.15; }
+}
+.animate-goldPulse {
+  animation: goldPulse 5s ease-in-out infinite;
+}
+
+/* ======= SHIMMER GRADIENT ======= */
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+.animate-shimmer {
+  animation: shimmer 8s linear infinite;
+}
+
+/* ======= CLOUD MOVEMENT (Subtle Motion Layer) ======= */
+@keyframes clouds {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 0%; }
+}
+.animate-clouds {
+  animation: clouds 60s linear infinite;
+}
+
+/* ======= SPARK / TWINKLE PARTICLES ======= */
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+  50% { opacity: 1; transform: translateY(-20px) scale(1.2); }
+}
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* ======= FADE-IN EFFECTS ======= */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeInUp {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fadeIn {
+  animation: fadeIn 1.5s ease-in forwards;
+}
+
+
+/* ⚡ Electric Navbar Animations */
+
+@keyframes lightGlow {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.25; }
+}
+.animate-lightGlow { animation: lightGlow 6s ease-in-out infinite; }
+
+@keyframes lightningPulse {
+  0% { background-position: 0% 50%; opacity: 0.3; }
+  50% { background-position: 100% 50%; opacity: 0.6; }
+  100% { background-position: 0% 50%; opacity: 0.3; }
+}
+.animate-lightningPulse { animation: lightningPulse 6s linear infinite; }
+.animate-lightningPulse-fast { animation: lightningPulse 3s linear infinite; }
+
+@keyframes electricGlow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.05); }
+}
+.animate-electricGlow { animation: electricGlow 5s ease-in-out infinite; }
+
+@keyframes logoPulse {
+  0%, 100% { text-shadow: 0 0 15px #FFD700, 0 0 30px #FFD700; }
+  50% { text-shadow: 0 0 25px #fff3b0, 0 0 60px #FFD700; }
+}
+.animate-logoPulse { animation: logoPulse 3s ease-in-out infinite; }
+
+@keyframes logoShock {
+  0%, 100% { text-shadow: 0 0 15px #FFD700, 0 0 30px #FFD700; }
+  10% { text-shadow: 0 0 25px #fff8dc, 0 0 50px #FFD700; transform: scale(1.03); }
+  20% { text-shadow: 0 0 35px #ffffff, 0 0 70px #FFD700; transform: scale(1.05); }
+  30%, 100% { transform: scale(1); }
+}
+.animate-logoShock { animation: logoShock 1.5s ease-in-out infinite; }
+
+@keyframes electricText {
+  0%, 100% { text-shadow: 0 0 0px transparent; }
+  50% { text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700; }
+}
+.hover\\:animate-electricText:hover {
+  animation: electricText 0.8s ease-in-out;
+}
+
+/* ⚡ Lightning Streaks */
+.electric-streak {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 200, 0.8) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  filter: drop-shadow(0 0 8px #ffd700);
+  animation: streakFlash 2s linear infinite;
+}
+.streak1 { left: 30%; animation-delay: 0s; }
+.streak2 { left: 55%; animation-delay: 0.7s; }
+.streak3 { left: 80%; animation-delay: 1.3s; }
+
+@keyframes streakFlash {
+  0%, 90%, 100% { opacity: 0; transform: scaleY(0.8); }
+  92% { opacity: 1; transform: scaleY(1.2); filter: drop-shadow(0 0 20px #fff8dc); }
+  94% { opacity: 0.4; }
+}
